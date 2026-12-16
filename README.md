@@ -5,10 +5,9 @@ Reproducere pentru paper-ul *Pretraining Recurrent Networks without Recurrence* 
 Ideea de bază e să antrenăm un RNN neliniar fără BPTT clasic: un Transformer (Teacher) scoate stările de memorie optime din trecut, iar RNN-ul învață în paralel tranziția de la un pas la următorul (SMT), urmat de un finetuning scurt cu rollout (DMT) ca să nu deriveze la inferență.
 
 ## Echipa
-- Georgescu David (`<email>`)
-- `<Coleg 2>` (`<email>`)
-- `<Coleg 3>` (`<email>`)
-- `<Coleg 4>` (`<email>`)
+- Georgescu David (`<david.georgescu@s.unibuc.ro>`)
+- `Cojanu Denis Gabriel`
+- `Ciobanu Robert Valentino`
 
 ## Ce e în repo
 Codul de pornire din `src/` (`model.py`, `train_smt.py`, `train_dmt.py`, `experiment_utils.py`, `util.py`, `main.ipynb`, `my_datasets/`) e preluat din repo-ul oficial al autorilor (`akarshkumar0101/smt`, licență Apache-2.0).
