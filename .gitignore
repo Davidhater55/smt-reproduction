@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SMT datasets, checkpoints & large binaries
+src/data/
+src/runs/
+*.npy
+*.pkl
+*.pt
+*.pth
