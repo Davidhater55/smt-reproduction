@@ -86,17 +86,4 @@ Am testat generarea autoregresivă (temperatură $\tau = 0,9$) pe cifra `7` din 
 - **SMT → DMT:** deși superior la Test Loss pe un singur pas (*teacher forcing*), în generare liberă pe sute de pași prezintă încă **drift rezidual** (alunecare în blocuri albe la `25%` context fără pixeli activi, respectiv întrerupere prematură în negru la `50%–75%`). Aceasta confirmă că un buget mic pe T4 (2.000 SMT + 150 DMT față de 150.000 iterații pe H200 în lucrare) optimizează predicția locală, dar necesită un fine-tuning mai lung pentru stabilizarea generării libere pe orizont lung.
 
 ---
-
-## Rulare Rapidă (Google Colab)
-
-```bash
-git clone https://github.com/Davidhater55/smt-reproduction.git
-cd smt-reproduction
-pip install tyro einops einop x_transformers xarray datasets
-
-# Generare set de date MNIST (1D uint8)
-cd src
-python my_datasets/mnist.py
-```
-
 Pentru reproducerea graficelor de evaluare și a completărilor MNIST pe baza checkpoint-urilor salvate, rulați notebook-ul `notebooks/05_evaluare_comparatie.ipynb` (funcționează atât pe GPU T4, cât și pe CPU).
