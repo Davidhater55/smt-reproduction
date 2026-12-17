@@ -2,8 +2,8 @@
 
 Ca să vedem dacă metoda din paper (**SMT + DMT**) chiar își face treaba și cum stă față de un RNN antrenat clasic (cu BPTT) sau față de Transformer-ul *Teacher*, vom evalua modelele folosind următoarele metode:
 
-### 1. Cât de bine ghicește cifrele (Loss și Acuratețe)
-Ne uităm pur și simplu la **Cross-Entropy Loss** și **Acuratețe** pe pozele din MNIST (cifrele 0–9). Ca să știm exact unde stăm, comparăm patru variante:
+### 1. Cât de bine ghicește cifrele (Loss și Accurate)
+Ne uităm pur și simplu la **Cross-Entropy Loss** și **Accurate** pe pozele din MNIST (cifrele 0–9). Ca să știm exact unde stăm, comparăm patru variante:
 1. **Transformer (Teacher)** – reperul de sus, modelul după care ne ghidăm.
 2. **RNN antrenat doar cu SMT (fără rollout)** – ca să vedem ce iese când învață tranzițiile strict în paralel.
 3. **RNN după SMT + DMT** – ca să arătăm cât de mult repară acel finetuning scurt cu rollout erorile care se adună.
