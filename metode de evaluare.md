@@ -2,13 +2,12 @@
 
 Ca să vedem dacă metoda din paper (**SMT + DMT**) chiar își face treaba și cum stă față de un RNN antrenat clasic (cu BPTT) sau față de Transformer-ul *Teacher*, vom evalua modelele folosind următoarele metode:
 
-### 1. Evaluarea performanței pe task (Loss & Acuratețe / Perplexity)
-* **Metrici:** *Cross-Entropy Loss*, *Perplexity* (pentru modelare de limbaj / secvențe) și *Acuratețea* (pentru task-uri de tip *state tracking* sau clasificare de secvențe).
-* **Ce comparăm:** Comparăm scorul obținut de:
-  1. **Transformer (Teacher)** – limita superioară (modelul de referință).
-  2. **RNN antrenat cu SMT (fără rollout)** – ca să vedem cât de bine învață tranziția pas-cu-pas în paralel.
-  3. **RNN după SMT + DMT** – ca să arătăm cât de mult ajută finetuning-ul scurt cu rollout la eliminarea erorilor cumulative.
-  4. **RNN antrenat clasic cu BPTT** – ca *baseline* direct.
+### 1. Cât de bine ghicește cifrele (Loss și Acuratețe)
+Ne uităm pur și simplu la **Cross-Entropy Loss** și **Acuratețe** pe pozele din MNIST (cifrele 0–9). Ca să știm exact unde stăm, comparăm patru variante:
+1. **Transformer (Teacher)** – reperul de sus, modelul după care ne ghidăm.
+2. **RNN antrenat doar cu SMT (fără rollout)** – ca să vedem ce iese când învață tranzițiile strict în paralel.
+3. **RNN după SMT + DMT** – ca să arătăm cât de mult repară acel finetuning scurt cu rollout erorile care se adună.
+4. **RNN antrenat clasic cu BPTT** – varianta standard, drept *baseline*.
 
 ### 2. Stabilitatea pe secvențe lungi (Error Drift / Rollout Error)
 * **Cum funcționează:** Deoarece un RNN antrenat fără recurență (SMT) vede la antrenare doar stări „curate” de la Teacher, la inferență micile erori se pot aduna de la un pas la altul. Măsurăm eroarea (de ex. **MSE** sau **Cosine Similarity**) între starea internă a RNN-ului și starea optimă a Teacher-ului pe măsură ce crește lungimea secvenței ($t = 1, 2, \dots, T$).
